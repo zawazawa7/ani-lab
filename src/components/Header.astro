@@ -1,0 +1,107 @@
+---
+import { SITE } from '../config/site';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'ホーム' },
+  { href: '/categories/', label: '作品一覧' },
+  { href: '/about/', label: 'プロフィール' },
+  { href: '/contact/', label: 'お問い合わせ' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <!-- ロゴ・サイト名 -->
+    <a href="/" class="group flex items-center gap-2.5 focus:outline-none">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-base font-extrabold text-white shadow-sm transition group-hover:bg-indigo-700"
+        aria-hidden="true"
+      >
+        A
+      </span>
+      <div class="flex flex-col">
+        <span class="text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-indigo-600 transition">
+          {SITE.title}
+        </span>
+        <span class="hidden text-[11px] font-medium text-slate-500 sm:block">
+          {SITE.tagline}
+        </span>
+      </div>
+    </a>
+
+    <!-- PC用ナビゲーション -->
+    <nav class="hidden items-center gap-1 md:flex" aria-label="メインナビゲーション">
+      {navLinks.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'rounded-lg px-3.5 py-2 text-sm font-semibold transition',
+            isActive(item.href)
+              ? 'bg-indigo-50 text-indigo-700'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- スマホ用メニューボタン -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="メニューを開く"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- スマホ用ドロップダウンメニュー -->
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+    aria-label="モバイルナビゲーション"
+  >
+    <ul class="space-y-1">
+      {navLinks.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[
+              'block rounded-lg px-3 py-2.5 text-sm font-semibold transition',
+              isActive(item.href)
+                ? 'bg-indigo-50 text-indigo-700'
+                : 'text-slate-700 hover:bg-slate-100',
+            ]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (toggleBtn && mobileMenu) {
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+    });
+  }
+</script>

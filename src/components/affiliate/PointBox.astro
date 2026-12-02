@@ -1,0 +1,37 @@
+---
+/**
+ * ポイントまとめ枠（記事冒頭の結論まとめ・注意点ボックスに最適）
+ */
+interface Props {
+  title?: string;
+  tone?: 'indigo' | 'amber' | 'emerald';
+}
+
+const { title = 'この記事のポイント', tone = 'indigo' } = Astro.props;
+
+const toneMap = {
+  indigo: {
+    wrapper: 'border-indigo-200 bg-indigo-50/50',
+    header: 'bg-indigo-600 text-white',
+  },
+  amber: {
+    wrapper: 'border-amber-200 bg-amber-50/60',
+    header: 'bg-amber-500 text-white',
+  },
+  emerald: {
+    wrapper: 'border-emerald-200 bg-emerald-50/50',
+    header: 'bg-emerald-600 text-white',
+  },
+};
+
+const style = toneMap[tone];
+---
+
+<div class:list={['not-prose my-7 overflow-hidden rounded-2xl border shadow-xs', style.wrapper]}>
+  <div class:list={['px-4 py-2.5 text-sm font-extrabold', style.header]}>
+    {title}
+  </div>
+  <div class="space-y-2 p-5 text-sm leading-relaxed text-slate-700 [&>ul]:list-disc [&>ul]:space-y-1.5 [&>ul]:pl-5">
+    <slot />
+  </div>
+</div>

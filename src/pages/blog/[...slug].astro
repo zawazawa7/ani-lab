@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
+import { resolveCategory } from '../../config/site';
+import { getPublishedPosts, getRelatedPosts, type BlogPost } from '../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, allPosts: posts },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  allPosts: BlogPost[];
+}
+
+const { post, allPosts } = Astro.props;
+const { Content, headings } = await render(post);
+const currentSlug = resolveCategory(post.data.category).slug;
+const seriesPosts = allPosts
+  .filter((p) => p.id !== post.id && resolveCategory(p.data.category).slug === currentSlug)
+  .slice(0, 6);
+const relatedPosts = getRelatedPosts(post, allPosts, 3);
+---
+
+<BlogPostLayout
+  post={post}
+  headings={headings}
+  relatedPosts={relatedPosts}
+  seriesPosts={seriesPosts}
+>
+  <Content />
+</BlogPostLayout>

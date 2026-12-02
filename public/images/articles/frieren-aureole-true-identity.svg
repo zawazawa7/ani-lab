@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="55%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1060" cy="110" r="230" fill="#0284C7" fill-opacity="0.08"/>
+  <circle cx="140" cy="590" r="220" fill="#0D9488" fill-opacity="0.1"/>
+  <rect x="60" y="60" width="1080" height="555" rx="30" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="104" y="112" width="360" height="46" rx="23" fill="url(#acc)"/>
+  <text x="284" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Meiryo, sans-serif" font-size="19" font-weight="800">葬送のフリーレン 徹底考察</text>
+  <text x="104" y="264" fill="#0F172A" font-family="Meiryo, sans-serif" font-size="44" font-weight="800">魂の眠る地「オレオール」の正体とは？本当に</text>
+  <text x="104" y="334" fill="#0F172A" font-family="Meiryo, sans-serif" font-size="44" font-weight="800">ヒンメルに会えるのか・フランメの手記を考察</text>
+  <text x="104" y="400" fill="#64748B" font-family="Meiryo, sans-serif" font-size="22" font-weight="600">あにラボ！徹底考察＆伏線ガイド</text>
+  <line x1="104" y1="440" x2="1096" y2="440" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="104" y="476" width="220" height="48" rx="12" fill="#E0F2FE"/>
+  <text x="214" y="507" text-anchor="middle" fill="#075985" font-family="Meiryo, sans-serif" font-size="17" font-weight="700">#葬送のフリーレン</text>
+  <rect x="344" y="476" width="220" height="48" rx="12" fill="#E0F2FE"/>
+  <text x="454" y="507" text-anchor="middle" fill="#075985" font-family="Meiryo, sans-serif" font-size="17" font-weight="700">#オレオール</text>
+  <rect x="584" y="476" width="220" height="48" rx="12" fill="#E0F2FE"/>
+  <text x="694" y="507" text-anchor="middle" fill="#075985" font-family="Meiryo, sans-serif" font-size="17" font-weight="700">#フランメの手記</text>
+  <rect x="824" y="476" width="220" height="48" rx="12" fill="#E0F2FE"/>
+  <text x="934" y="507" text-anchor="middle" fill="#075985" font-family="Meiryo, sans-serif" font-size="17" font-weight="700">#エンデ</text>
+</svg>

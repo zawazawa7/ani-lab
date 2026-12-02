@@ -1,0 +1,105 @@
+---
+/**
+ * アル（alu.jp）公式コマ・作品ページ埋め込みコンポーネント
+ * 出版社・作者の許諾を受けた「アル（alu.jp）」のコマ画像や作品ページを、
+ * 著作権ガイドラインに準拠した出典明記・公式リンク付きで表示します。
+ */
+interface Props {
+  /** アル（alu.jp）のコマURL または 作品ページURL */
+  url: string;
+  /** アル公式から取得したコマ画像・書影サムネイルURL（任意） */
+  imageUrl?: string;
+  /** 作品名（例：進撃の巨人、SPY×FAMILY、チェンソーマン） */
+  seriesTitle: string;
+  /** 著者名・出版社（出典表記用） */
+  credit?: string;
+  /** シーンの説明・キャプション */
+  caption?: string;
+  /** 引用・紹介する名台詞やシーンの見どころ（任意） */
+  quote?: string;
+  /** フォールバック用のローカル画像パス */
+  fallbackImage?: string;
+}
+
+const {
+  url,
+  imageUrl,
+  seriesTitle,
+  credit,
+  caption,
+  quote,
+  fallbackImage,
+} = Astro.props;
+
+const isCropUrl = url.includes('/crop/');
+---
+
+<figure class="not-prose my-7 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+  <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-4 py-2.5 text-xs">
+    <span class="inline-flex items-center gap-1.5 font-bold text-slate-700">
+      <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-sky-500 text-[10px] font-extrabold text-white">
+        alu
+      </span>
+      <span>{isCropUrl ? 'アル（alu.jp）公式許諾コマ' : `アル（alu.jp）『${seriesTitle}』公式作品ページ`}</span>
+    </span>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-semibold text-sky-600 hover:text-sky-700 hover:underline"
+    >
+      アルで詳しく見る ↗
+    </a>
+  </div>
+
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="group block bg-slate-50/40 p-4 transition hover:bg-slate-50 sm:p-5"
+  >
+    <div class="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
+      {imageUrl && (
+        <div class="w-full max-w-[340px] shrink-0 overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs sm:w-56">
+          <img
+            src={imageUrl}
+            alt={caption || `『${seriesTitle}』関連ビジュアル（出典：アル alu.jp）`}
+            class="h-auto max-h-72 w-full object-contain transition duration-200 group-hover:scale-[1.02]"
+            loading="lazy"
+            decoding="async"
+            onerror={fallbackImage ? `this.onerror=null;this.src='${fallbackImage}';` : undefined}
+          />
+        </div>
+      )}
+
+      <div class="flex-1 text-left">
+        <p class="text-xs font-bold tracking-wide text-indigo-600">
+          {seriesTitle}{credit ? `（${credit}）` : ''}
+        </p>
+
+        {quote && (
+          <blockquote class="mt-2 border-l-4 border-sky-400 bg-sky-50/50 px-3.5 py-2.5 text-sm font-bold leading-relaxed text-slate-800 rounded-r-lg">
+            「{quote}」
+          </blockquote>
+        )}
+
+        {caption && (
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            {caption}
+          </p>
+        )}
+
+        <span class="mt-3 inline-flex items-center gap-1 rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-700 ring-1 ring-inset ring-sky-600/20 transition group-hover:bg-sky-100">
+          <span>{isCropUrl ? 'アル公式ページでコマ・話数をチェックする' : 'アルで新刊・無料試し読み・コマをチェックする'}</span>
+          <span aria-hidden="true">→</span>
+        </span>
+      </div>
+    </div>
+  </a>
+
+  <figcaption class="border-t border-slate-100 bg-slate-50/60 px-4 py-2 text-[11px] text-slate-500">
+    出典：<a href={url} target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-700">アル（alu.jp）</a>
+    {credit ? ` / © ${credit}` : ''}
+    （著作権ガイドラインに基づき公式許諾ページ・書影へのリンク形式で引用紹介しています）
+  </figcaption>
+</figure>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="55%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1060" cy="110" r="230" fill="#B45309" fill-opacity="0.08"/>
+  <circle cx="140" cy="590" r="220" fill="#047857" fill-opacity="0.1"/>
+  <rect x="60" y="60" width="1080" height="555" rx="30" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="104" y="112" width="360" height="46" rx="23" fill="url(#acc)"/>
+  <text x="284" y="142" text-anchor="middle" fill="#FFFFFF" font-family="Meiryo, sans-serif" font-size="19" font-weight="800">薬屋のひとりごと 徹底考察</text>
+  <text x="104" y="264" fill="#0F172A" font-family="Meiryo, sans-serif" font-size="44" font-weight="800">なぜ猫猫（マオマオ）は実の父・羅漢（ラカン</text>
+  <text x="104" y="334" fill="#0F172A" font-family="Meiryo, sans-serif" font-size="44" font-weight="800">）を徹底的に嫌っているのか？鳳仙との悲恋…</text>
+  <text x="104" y="400" fill="#64748B" font-family="Meiryo, sans-serif" font-size="22" font-weight="600">あにラボ！徹底考察＆伏線ガイド</text>
+  <line x1="104" y1="440" x2="1096" y2="440" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="104" y="476" width="220" height="48" rx="12" fill="#FEF3C7"/>
+  <text x="214" y="507" text-anchor="middle" fill="#92400E" font-family="Meiryo, sans-serif" font-size="17" font-weight="700">#猫猫</text>
+  <rect x="344" y="476" width="220" height="48" rx="12" fill="#FEF3C7"/>
+  <text x="454" y="507" text-anchor="middle" fill="#92400E" font-family="Meiryo, sans-serif" font-size="17" font-weight="700">#羅漢</text>
+  <rect x="584" y="476" width="220" height="48" rx="12" fill="#FEF3C7"/>
+  <text x="694" y="507" text-anchor="middle" fill="#92400E" font-family="Meiryo, sans-serif" font-size="17" font-weight="700">#鳳仙</text>
+  <rect x="824" y="476" width="220" height="48" rx="12" fill="#FEF3C7"/>
+  <text x="934" y="507" text-anchor="middle" fill="#92400E" font-family="Meiryo, sans-serif" font-size="17" font-weight="700">#過去解説</text>
+</svg>

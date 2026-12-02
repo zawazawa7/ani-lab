@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+import { SITE } from '../../../config/site';
+import { getPublishedPosts, type BlogPost } from '../../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const pageSize = SITE.postsPerPage;
+  const totalPages = Math.max(1, Math.ceil(posts.length / pageSize));
+
+  return Array.from({ length: totalPages }, (_, i) => {
+    const pageNum = i + 1;
+    return {
+      params: { page: String(pageNum) },
+      props: {
+        posts: posts.slice(i * pageSize, (i + 1) * pageSize),
+        currentPage: pageNum,
+        totalPages,
+        totalCount: posts.length,
+      },
+    };
+  });
+}
+
+interface Props {
+  posts: BlogPost[];
+  currentPage: number;
+  totalPages: number;
+  totalCount: number;
+}
+
+const { posts, currentPage, totalPages, totalCount } = Astro.props;
+const prevUrl = currentPage > 1 ? (currentPage === 2 ? '/' : `/blog/page/${currentPage - 1}/`) : undefined;
+const nextUrl = currentPage < totalPages ? `/blog/page/${currentPage + 1}/` : undefined;
+---
+
+<BaseLayout
+  title={`考察記事一覧（${currentPage}ページ目）`}
+  description={`アニメ・マンガの徹底考察記事一覧 ${currentPage}/${totalPages}ページ目（全${totalCount}記事）。`}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+>
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <nav class="mb-6 text-xs text-slate-500" aria-label="パンくずリスト">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-indigo-600">ホーム</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-700" aria-current="page">
+          記事一覧（{currentPage} / {totalPages}ページ）
+        </li>
+      </ol>
+    </nav>
+
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-2 border-b border-slate-200 pb-4">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          考察記事一覧（{currentPage}ページ目）
+        </h1>
+        <p class="mt-1 text-xs text-slate-500">
+          全 {totalCount} 件中 {(currentPage - 1) * SITE.postsPerPage + 1}〜{Math.min(currentPage * SITE.postsPerPage, totalCount)} 件を表示
+        </p>
+      </div>
+      <a href="/categories/" class="text-xs font-bold text-indigo-600 hover:underline">
+        全13作品カテゴリから探す →
+      </a>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+
+        <!-- ページネーション -->
+        <nav class="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="ページ送り">
+          {prevUrl && (
+            <a
+              href={prevUrl}
+              class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+            >
+              ← 前のページ
+            </a>
+          )}
+
+          {Array.from({ length: totalPages }, (_, idx) => {
+            const p = idx + 1;
+            const href = p === 1 ? '/' : `/blog/page/${p}/`;
+            return (
+              <a
+                href={href}
+                aria-current={p === currentPage ? 'page' : undefined}
+                class:list={[
+                  'flex h-10 w-10 items-center justify-center rounded-xl text-sm font-bold transition',
+                  p === currentPage
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-700',
+                ]}
+              >
+                {p}
+              </a>
+            );
+          })}
+
+          {nextUrl && (
+            <a
+              href={nextUrl}
+              class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+            >
+              次のページ →
+            </a>
+          )}
+        </nav>
+      </div>
+
+      <Sidebar />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,127 @@
+---
+/**
+ * レスポンシブ比較表コンポーネント（動画配信サービス比較などに最適）
+ * 行の強調（おすすめバッジ）や、表内のアフィリエイトCTAボタン（nofollow sponsored noopener自動付与）に対応しています。
+ */
+export interface ComparisonRow {
+  /** サービス名・項目名 */
+  name: string;
+  /** おすすめバッジ（例：コスパ最強、作品数No.1） */
+  badge?: string;
+  /** ハイライト表示するか */
+  recommended?: boolean;
+  /** 各列の値（columns の2列目以降に対応） */
+  values: string[];
+  /** CTAボタンのリンク先（任意） */
+  ctaUrl?: string;
+  /** CTAボタンの文言（デフォルト：詳細を見る） */
+  ctaLabel?: string;
+}
+
+interface Props {
+  /** テーブルのヘッダー列（1列目はサービス名など） */
+  columns: string[];
+  /** 比較するデータ行 */
+  rows: ComparisonRow[];
+  /** 表の下に表示する注釈（例：※料金はすべて税込です） */
+  caption?: string;
+}
+
+const { columns, rows, caption } = Astro.props;
+const hasCta = rows.some((r) => Boolean(r.ctaUrl));
+---
+
+<div class="not-prose my-8">
+  <!-- モバイル向け横スクロール案内 -->
+  <p class="mb-2 text-right text-[11px] font-medium text-slate-400 md:hidden">
+    ← 横にスクロールできます →
+  </p>
+
+  <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+    <table class="w-full min-w-[600px] border-collapse text-left text-sm">
+      <thead>
+        <tr class="border-b border-slate-200 bg-slate-900 text-white">
+          {columns.map((col, index) => (
+            <th
+              scope="col"
+              class:list={[
+                'px-4 py-3.5 text-xs font-bold tracking-wider whitespace-nowrap',
+                index === 0 ? 'sticky left-0 z-10 bg-slate-900' : '',
+              ]}
+            >
+              {col}
+            </th>
+          ))}
+          {hasCta && (
+            <th scope="col" class="px-4 py-3.5 text-center text-xs font-bold tracking-wider whitespace-nowrap">
+              公式サイト
+            </th>
+          )}
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200">
+        {rows.map((row) => (
+          <tr
+            class:list={[
+              'transition',
+              row.recommended
+                ? 'bg-indigo-50/50 hover:bg-indigo-50/80'
+                : 'bg-white hover:bg-slate-50',
+            ]}
+          >
+            <th
+              scope="row"
+              class:list={[
+                'sticky left-0 z-10 px-4 py-4 align-middle font-bold text-slate-900 whitespace-nowrap border-r border-slate-100',
+                row.recommended ? 'bg-indigo-50/95' : 'bg-white',
+              ]}
+            >
+              <div class="flex flex-col items-start gap-1">
+                {row.badge && (
+                  <span class="inline-flex items-center rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-extrabold text-white">
+                    {row.badge}
+                  </span>
+                )}
+                <span class="text-sm font-extrabold">{row.name}</span>
+              </div>
+            </th>
+
+            {row.values.map((val) => (
+              <td class="px-4 py-4 align-middle text-slate-700 leading-snug">
+                {val}
+              </td>
+            ))}
+
+            {hasCta && (
+              <td class="px-4 py-4 text-center align-middle whitespace-nowrap">
+                {row.ctaUrl ? (
+                  <a
+                    href={row.ctaUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class:list={[
+                      'inline-flex items-center justify-center rounded-lg px-3.5 py-2 text-xs font-bold shadow-xs transition hover:-translate-y-0.5',
+                      row.recommended
+                        ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                        : 'bg-indigo-600 text-white hover:bg-indigo-700',
+                    ]}
+                  >
+                    {row.ctaLabel || '詳細を見る'} →
+                  </a>
+                ) : (
+                  <span class="text-xs text-slate-400">-</span>
+                )}
+              </td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {caption && (
+    <p class="mt-2 text-xs text-slate-500">
+      {caption}
+    </p>
+  )}
+</div>

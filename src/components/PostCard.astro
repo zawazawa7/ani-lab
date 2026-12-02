@@ -1,0 +1,75 @@
+---
+import { formatDate, resolveCategory } from '../config/site';
+import type { BlogPost } from '../utils/blog';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const category = resolveCategory(post.data.category);
+const postUrl = `/blog/${post.id}/`;
+---
+
+<article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
+  <a href={postUrl} class="relative block aspect-video overflow-hidden bg-slate-100">
+    {post.data.heroImage ? (
+      <img
+        src={post.data.heroImage}
+        alt={post.data.heroImageAlt || post.data.title}
+        class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+        loading="lazy"
+      />
+    ) : (
+      <div class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-6 text-center">
+        <span class="text-3xl" aria-hidden="true">{category.icon}</span>
+        <span class="mt-2 text-xs font-bold tracking-wider text-indigo-600">{category.label}</span>
+      </div>
+    )}
+    <span
+      class:list={[
+        'absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold shadow-xs backdrop-blur-sm',
+        category.badgeClass,
+      ]}
+    >
+      <span aria-hidden="true">{category.icon}</span>
+      {category.shortLabel ?? category.label}
+    </span>
+  </a>
+
+  <div class="flex flex-1 flex-col p-5">
+    <div class="flex items-center gap-2 text-xs text-slate-500">
+      <time datetime={post.data.pubDate.toISOString()}>
+        {formatDate(post.data.pubDate)}
+      </time>
+      {post.data.updatedDate && (
+        <span class="text-slate-400">
+          （更新: {formatDate(post.data.updatedDate)}）
+        </span>
+      )}
+    </div>
+
+    <h3 class="mt-2 text-base font-bold leading-snug text-slate-900 group-hover:text-indigo-600 transition">
+      <a href={postUrl} class="line-clamp-2">
+        {post.data.title}
+      </a>
+    </h3>
+
+    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+      {post.data.description}
+    </p>
+
+    {post.data.tags.length > 0 && (
+      <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+        {post.data.tags.slice(0, 3).map((tag) => (
+          <a
+            href={`/tags/${encodeURIComponent(tag)}/`}
+            class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 transition"
+          >
+            #{tag}
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</article>

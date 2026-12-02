@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES, SITE } from '../config/site';
+
+const categories = Object.values(CATEGORIES);
+---
+
+<BaseLayout
+  title="運営者プロフィール"
+  description={`${SITE.title}の運営者プロフィールと、このブログのコンセプト・取り扱うアニメ・マンガ作品について紹介しています。`}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <nav class="mb-6 text-xs text-slate-500" aria-label="パンくずリスト">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-indigo-600">ホーム</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-700" aria-current="page">運営者プロフィール</li>
+      </ol>
+    </nav>
+
+    <article class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-10">
+      <!-- プロフィールヘッダー -->
+      <div class="flex flex-col items-start gap-5 border-b border-slate-100 pb-8 sm:flex-row sm:items-center">
+        <div
+          class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 text-3xl font-extrabold text-white shadow-sm"
+          aria-hidden="true"
+        >
+          管
+        </div>
+        <div>
+          <span class="inline-block rounded-full bg-indigo-50 px-3 py-0.5 text-xs font-bold text-indigo-700">
+            {SITE.author.role}
+          </span>
+          <h1 class="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            {SITE.author.name}
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            {SITE.author.bio}
+          </p>
+          {SITE.author.xUrl && (
+            <div class="mt-3">
+              <a
+                href={SITE.author.xUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                X（旧Twitter）を見る →
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- 本文テンプレート（書き換えて使えます） -->
+      <div class="article-prose prose prose-slate mt-8 max-w-none">
+        <h2>このブログについて</h2>
+        <p>
+          「<strong>{SITE.title}</strong>」は、人気アニメ・マンガ作品の伏線考察やキャラクターの謎、強さ比較、さらに「お得に全話視聴できる動画配信サービスはどこ？」「アニメの続きは原作の何巻から？」といった疑問を分かりやすく解決するためのアニメ・マンガ専門ブログです。
+        </p>
+        <p>
+          原作コミックス・小説・アニメ本編の描写をもとに、ネタバレへの配慮と根拠の分かりやすさを大切にしながら記事を執筆しています。
+        </p>
+
+        <h2>現在取り扱っている主な作品</h2>
+        <p>
+          以下の作品を中心に考察・解説記事を公開しています。話題の新作アニメや名作マンガも随時追加していく予定です。
+        </p>
+        <div class="not-prose mt-4 grid gap-4 sm:grid-cols-2">
+          {categories.map((cat) => (
+            <a
+              href={`/categories/${cat.slug}/`}
+              class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-indigo-200 hover:bg-indigo-50/40"
+            >
+              <div class="text-2xl" aria-hidden="true">{cat.icon}</div>
+              <p class="mt-2 text-sm font-bold text-slate-900">{cat.label}</p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">{cat.description}</p>
+            </a>
+          ))}
+        </div>
+
+        <h2>管理人のプロフィール（テンプレート）</h2>
+        <p class="text-xs text-slate-500">
+          ※ここは <code>src/pages/about.astro</code> を編集して、ご自身の推し作品や経歴に自由に書き換えてください。
+        </p>
+        <ul>
+          <li><strong>好きなジャンル：</strong>王道バトル・ダークファンタジー・異世界転生・伏線回収系ミステリー</li>
+          <li><strong>特に追いかけている作品：</strong>ワンピース、進撃の巨人、無職転生、Re:ゼロから始める異世界生活</li>
+          <li><strong>よく使う配信・電子書籍サービス：</strong>DMM TV / U-NEXT / Amazonプライム・ビデオ / 電子書籍ストア各種</li>
+          <li><strong>ブログ運営方針：</strong>原作の描写を丁寧に拾い上げ、初めて読む方にも分かりやすく、メリット・注意点も正直に伝えること</li>
+        </ul>
+
+        <h2>お問い合わせ・ご連絡</h2>
+        <p>
+          記事内容のご質問や考察のご意見、誤記のご指摘、お仕事のご相談などは、<a href="/contact/">お問い合わせページ</a>よりお気軽にご連絡ください。
+        </p>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  text?: string;
+}
+
+const { text = SITE.prNoticeText } = Astro.props;
+---
+
+<aside
+  class="mb-5 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200/90 bg-slate-50 px-3.5 py-2 text-xs text-slate-500"
+  aria-label="広告表記"
+>
+  <span class="inline-flex items-center rounded bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-slate-600">
+    PR
+  </span>
+  <span>{text}</span>
+</aside>

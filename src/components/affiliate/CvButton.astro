@@ -1,0 +1,88 @@
+---
+/**
+ * CVボタン（アフィリエイト誘導ボタン）
+ * 動画配信サービスの無料体験などへ誘導する高視認性ボタンです。
+ * target="_blank" rel="nofollow sponsored noopener" が自動付与されます。
+ */
+interface Props {
+  /** 遷移先のアフィリエイトURL */
+  href: string;
+  /** ボタンに表示するメインテキスト */
+  label: string;
+  /** ボタンの上に表示するマイクロコピー（例：＼初回30日間無料！／） */
+  microcopy?: string;
+  /** ボタンの下に表示する補足注記 */
+  note?: string;
+  /** ボタンのカラーテーマ */
+  variant?: 'emerald' | 'indigo' | 'orange' | 'rose';
+}
+
+const {
+  href,
+  label,
+  microcopy,
+  note,
+  variant = 'emerald',
+} = Astro.props;
+
+const variantStyles: Record<NonNullable<Props['variant']>, { button: string; micro: string }> = {
+  emerald: {
+    button:
+      'bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white shadow-emerald-600/25 border-b-4 border-emerald-700 active:border-b-0 active:translate-y-0.5',
+    micro: 'text-emerald-700',
+  },
+  indigo: {
+    button:
+      'bg-gradient-to-b from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white shadow-indigo-600/25 border-b-4 border-indigo-800 active:border-b-0 active:translate-y-0.5',
+    micro: 'text-indigo-700',
+  },
+  orange: {
+    button:
+      'bg-gradient-to-b from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-orange-600/25 border-b-4 border-orange-700 active:border-b-0 active:translate-y-0.5',
+    micro: 'text-orange-700',
+  },
+  rose: {
+    button:
+      'bg-gradient-to-b from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white shadow-rose-600/25 border-b-4 border-rose-700 active:border-b-0 active:translate-y-0.5',
+    micro: 'text-rose-700',
+  },
+};
+
+const style = variantStyles[variant];
+---
+
+<div class="not-prose my-7 flex flex-col items-center text-center">
+  {microcopy && (
+    <p class:list={['mb-2 text-xs font-extrabold tracking-wide sm:text-sm', style.micro]}>
+      {microcopy}
+    </p>
+  )}
+
+  <a
+    href={href}
+    target="_blank"
+    rel="nofollow sponsored noopener"
+    class:list={[
+      'group inline-flex w-full max-w-md items-center justify-center gap-2 rounded-xl px-6 py-4 text-base font-extrabold shadow-lg transition duration-150 hover:-translate-y-0.5 hover:shadow-xl sm:text-lg',
+      style.button,
+    ]}
+  >
+    <span>{label}</span>
+    <svg
+      class="h-5 w-5 shrink-0 transition-transform duration-150 group-hover:translate-x-1"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2.5"
+      aria-hidden="true"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+    </svg>
+  </a>
+
+  {note && (
+    <p class="mt-2 text-xs leading-relaxed text-slate-500">
+      {note}
+    </p>
+  )}
+</div>

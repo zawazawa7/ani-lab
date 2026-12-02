@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const isPlaceholderUrl = SITE.contactFormUrl.includes('YOUR_GOOGLE_FORM_ID');
+---
+
+<BaseLayout
+  title="お問い合わせ"
+  description={`${SITE.title}へのお問い合わせページです。記事内容のご質問、修正依頼、お仕事のご相談はこちらからご連絡ください。`}
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <nav class="mb-6 text-xs text-slate-500" aria-label="パンくずリスト">
+      <ol class="flex items-center gap-1.5">
+        <li><a href="/" class="hover:text-indigo-600">ホーム</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-medium text-slate-700" aria-current="page">お問い合わせ</li>
+      </ol>
+    </nav>
+
+    <article class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-10">
+      <h1 class="text-2xl font-extrabold text-slate-900 sm:text-3xl">お問い合わせ</h1>
+      <p class="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+        {SITE.title}をご覧いただきありがとうございます。<br />
+        記事内容に関するご質問、誤字・リンク切れ・配信情報の更新依頼、著作権等に関するご連絡、その他お問い合わせは、下記の専用フォームよりお願いいたします。
+      </p>
+
+      <!-- お問い合わせボタンカード -->
+      <div class="mt-8 rounded-2xl border border-indigo-100 bg-indigo-50/60 p-6 text-center sm:p-8">
+        <p class="text-sm font-bold text-indigo-900">
+          Googleフォームにて24時間受け付けております
+        </p>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600">
+          外部ページ（Googleフォーム）が開きます。必要事項をご記入のうえ送信してください。
+        </p>
+
+        <div class="mt-6">
+          <a
+            href={SITE.contactFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-8 py-4 text-base font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-md"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>お問い合わせフォームを開く</span>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+
+        {isPlaceholderUrl && (
+          <p class="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800 ring-1 ring-amber-200">
+            【管理者メモ】現在ダミーURLが設定されています。Googleフォームを作成後、<code>src/config/site.ts</code> の <code>contactFormUrl</code> をご自身のURLに書き換えてください。
+          </p>
+        )}
+      </div>
+
+      <!-- 注意事項 -->
+      <div class="mt-8 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+        <h2 class="text-sm font-bold text-slate-900">お問い合わせにあたっての注意事項</h2>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li>通常、2〜3営業日以内にご返信いたしますが、内容によっては返信にお時間をいただく場合や、返信を差し控えさせていただく場合がございます。</li>
+          <li>動画配信サービスや各ECサイト（Amazon・楽天市場等）の契約・解約・配送等に関する個別のお問い合わせは、各サービスの公式サポート窓口へ直接ご連絡ください。</li>
+          <li>お預かりした個人情報は、お問い合わせ対応以外の目的には使用いたしません。詳細は<a href="/privacy-policy/" class="font-semibold text-indigo-600 underline hover:text-indigo-800">プライバシーポリシー</a>をご確認ください。</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

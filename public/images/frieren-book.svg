@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" fill="none">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="360" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" rx="16" fill="url(#cbg)"/>
+  <circle cx="290" cy="90" r="70" fill="#FFFFFF" fill-opacity="0.1"/>
+  <circle cx="70" cy="400" r="95" fill="#FFFFFF" fill-opacity="0.12"/>
+  <rect x="24" y="24" width="312" height="432" rx="10" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="44" y="56" width="150" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="119" y="77" text-anchor="middle" fill="#0C4A6E" font-family="Meiryo, sans-serif" font-size="13" font-weight="800">ORIGINAL EDITION</text>
+  <text x="44" y="190" fill="#FFFFFF" font-family="Meiryo, sans-serif" font-size="30" font-weight="800">葬送のフリーレン</text>
+  <text x="44" y="236" fill="#F8FAFC" font-family="Meiryo, sans-serif" font-size="18" font-weight="600">原作コミックス</text>
+  <line x1="44" y1="336" x2="316" y2="336" stroke="#FFFFFF" stroke-opacity="0.35"/>
+  <text x="44" y="384" fill="#FFFFFF" fill-opacity="0.92" font-family="Meiryo, sans-serif" font-size="15" font-weight="700">電子書籍・単行本で</text>
+  <text x="44" y="410" fill="#FFFFFF" fill-opacity="0.85" font-family="Meiryo, sans-serif" font-size="14">伏線＆最新展開をチェック</text>
+</svg>

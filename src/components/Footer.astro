@@ -1,0 +1,72 @@
+---
+import { CATEGORIES, SITE } from '../config/site';
+
+const currentYear = new Date().getFullYear();
+const categories = Object.values(CATEGORIES);
+---
+
+<footer class="mt-16 border-t border-slate-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-[1.2fr_1.6fr_0.9fr]">
+      <!-- サイト概要 -->
+      <div>
+        <a href="/" class="inline-flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-extrabold text-white">
+            A
+          </span>
+          <span class="text-base font-extrabold text-slate-900">{SITE.title}</span>
+        </a>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          {SITE.description}
+        </p>
+        <p class="mt-3 text-xs text-slate-400">
+          ※当サイトはアフィリエイトプログラムに参加しており、記事内にプロモーションリンクを含む場合があります。
+        </p>
+      </div>
+
+      <!-- 作品別カテゴリ（全13作品2列コンパクト表示） -->
+      <div>
+        <h2 class="text-sm font-bold tracking-wider text-slate-900">作品別カテゴリ（全{categories.length}作品）</h2>
+        <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-slate-600 sm:text-sm">
+          {categories.map((cat) => (
+            <li>
+              <a
+                href={`/categories/${cat.slug}/`}
+                class="inline-flex items-center gap-1.5 hover:text-indigo-600 transition"
+              >
+                <span aria-hidden="true">{cat.icon}</span>
+                <span class="truncate">{cat.shortLabel ?? cat.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- サイト情報（ASP審査に必要な固定ページへの導線） -->
+      <div>
+        <h2 class="text-sm font-bold tracking-wider text-slate-900">サイト情報</h2>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li>
+            <a href="/about/" class="hover:text-indigo-600 transition">運営者プロフィール</a>
+          </li>
+          <li>
+            <a href="/contact/" class="hover:text-indigo-600 transition">お問い合わせ</a>
+          </li>
+          <li>
+            <a href="/privacy-policy/" class="hover:text-indigo-600 transition">プライバシーポリシー・免責事項</a>
+          </li>
+          <li>
+            <a href="/sitemap-index.xml" class="hover:text-indigo-600 transition">サイトマップ</a>
+          </li>
+          <li>
+            <a href="/rss.xml" class="hover:text-indigo-600 transition">RSSフィード</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-slate-100 pt-6 text-center text-xs text-slate-500">
+      <p>&copy; {currentYear} {SITE.title} All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,238 @@
+{
+  "dandadan": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/%E3%83%80%E3%83%B3%E3%83%80%E3%83%80%E3%83%B3",
+      "seriesName": "ダンダダン",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B09835S52H.09.LZZZZZZZ",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784088825991",
+    "ndlCover": ""
+  },
+  "frieren": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/%E8%91%AC%E9%80%81%E3%81%AE%E3%83%95%E3%83%AA%E3%83%BC%E3%83%AC%E3%83%B3",
+      "seriesName": "葬送のフリーレン",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B08FDH57JT.09.LZZZZZZZ",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784098501809",
+    "ndlCover": ""
+  },
+  "kusuriya": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/%E8%96%AC%E5%B1%8B%E3%81%AE%E3%81%B2%E3%81%A8%E3%82%8A%E3%81%94%E3%81%A8",
+      "seriesName": "薬屋のひとりごと",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B0757MTWDV.09.LZZZZZZZ",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784757554894",
+    "ndlCover": ""
+  },
+  "jujutsu-kaisen": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6",
+      "seriesName": "呪術廻戦",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B07D58KR39.09.LZZZZZZZ",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784088815169",
+    "ndlCover": ""
+  },
+  "hunter-x-hunter": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/HUNTER%C3%97HUNTER",
+      "seriesName": "HUNTER×HUNTER",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B00AENH12S.09.LZZZZZZZ",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784088725710",
+    "ndlCover": ""
+  },
+  "kimetsu-no-yaiba": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/%E9%AC%BC%E6%BB%85%E3%81%AE%E5%88%83",
+      "seriesName": "鬼滅の刃",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B01EJ7AK5O.09.LZZZZZZZ",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784088807232",
+    "ndlCover": ""
+  },
+  "sakamoto-days": {
+    "alu": {
+      "seriesUrl": null,
+      "seriesName": null,
+      "coverImage": "",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784088826578",
+    "ndlCover": ""
+  },
+  "chainsaw-man": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3",
+      "seriesName": "チェンソーマン",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B07MX551PW.09.LZZZZZZZ",
+      "crops": [
+        {
+          "url": "https://alu.jp/series/%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3/crop/fDUlGG1iBdyjUtY3lCvE",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/WrAekUc5Q1g33kMCJDJMmKaJX1c2/c_1605148289977?format=jpg&quality=80&width=600",
+          "title": "チェンソーマン初登場シーン - チェンソーマン | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3/crop/Yl2lHitTUuioq4muHSnU",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/SEXMwubdCsaMFXRU58exY4pi3pm1/c_1573632038975?format=jpg&quality=80&width=600",
+          "title": "み～んな 俺(オレ)んヤル事(コト)見下(ミクダ)しやがってよお… 復讐(フクシュウ)だの 猫(ネコ)救(スク)うだの あーだの こーだの みんな 偉(エラ)い夢(ユメ)持(モ)ってていいなア!! じゃあ 夢(ユメ)バトルしようぜ! 夢(ユメ)バトル!! - チェンソーマン | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3/crop/E01p2fBvLFQa4pzL9neX",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/SEXMwubdCsaMFXRU58exY4pi3pm1/c_1573624389565?format=jpg&quality=80&width=600",
+          "title": "俺の血はタダじゃねぇ... これは契約だ... - チェンソーマン | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3/crop/uFmANEfI0tHvaE3zFRMt",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/SEXMwubdCsaMFXRU58exY4pi3pm1/c_1564399319502?format=jpg&quality=80&width=600",
+          "title": "おい! 犬! このタバコ食ったら 100円やるよ! マジっすか!? いただきます! ゴクン　アハハハハハ!  - チェンソーマン | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3/crop/50tuQjZEInKA7Z6tuovp",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/WrAekUc5Q1g33kMCJDJMmKaJX1c2/c_1598080893115?format=jpg&quality=80&width=600",
+          "title": "トこには - チェンソーマン | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E3%83%81%E3%82%A7%E3%83%B3%E3%82%BD%E3%83%BC%E3%83%9E%E3%83%B3/crop/C61UzDkXRfeqfpjLI8e1",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/SEXMwubdCsaMFXRU58exY4pi3pm1/c_1573624706732?format=jpg&quality=80&width=600",
+          "title": "そっか！ テメエら全員殺せばよぉ！ 借金はパアだぜ！ ギャアーハッハハァ！！ - チェンソーマン | アル"
+        }
+      ]
+    },
+    "openbd": [],
+    "isbn": "9784088817804",
+    "ndlCover": ""
+  },
+  "spy-family": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/SPY%C3%97FAMILY",
+      "seriesName": "SPY×FAMILY",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B07S5K4L4H.09.LZZZZZZZ",
+      "crops": [
+        {
+          "url": "https://alu.jp/series/SPY%C3%97FAMILY/crop/YDWlgNLwl6VLbRZkwm7G",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/mroypzHk4SZ2M3AhEMqpueEmklK2/c_1565264333482?format=jpg&quality=80&width=600",
+          "title": "ふう 男はスパイだった - SPY×FAMILY | アル"
+        },
+        {
+          "url": "https://alu.jp/series/SPY%C3%97FAMILY/crop/ePJJh13rRx57gfmhDruZ",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/SEXMwubdCsaMFXRU58exY4pi3pm1/c_1564398999316?format=jpg&quality=80&width=600",
+          "title": "おい アーニャ! …… ウチで一番賢い 無口だがまあ… いい子さ - SPY×FAMILY | アル"
+        },
+        {
+          "url": "https://alu.jp/series/SPY%C3%97FAMILY/crop/HRGwhQRw0gncKSrkbVLN",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/WrAekUc5Q1g33kMCJDJMmKaJX1c2/c_1611210310930?format=jpg&quality=80&width=600",
+          "title": "1すみませーん - SPY×FAMILY | アル"
+        },
+        {
+          "url": "https://alu.jp/series/SPY%C3%97FAMILY/crop/cGhw490k7NF5PFBfbflG",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/XqQS6dLIxFPb2sZZ8dTTHpW3Yqh2/c_1564456401550?format=jpg&quality=80&width=600",
+          "title": "わくわく･･･っ!! 少女は超能力者だった - SPY×FAMILY | アル"
+        },
+        {
+          "url": "https://alu.jp/series/SPY%C3%97FAMILY/crop/H8V28MxXBx8em19SA9XQ",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/WrAekUc5Q1g33kMCJDJMmKaJX1c2/c_1611207609843?format=jpg&quality=80&width=600",
+          "title": ",n iemt,n v 50ny fimas ysラ teaget。l wada rmald Trathdrew the BS. IrssKIN HEYWOODDONOVAN DESMOND日Cd eturedawatentingaa。Vさて早速だがにん む次の任務だiリ る J いつとうそうさい製空は国家統一党総裁ドノバン·デズモンドとうざいへい わ東西平和を脅かすき けんじんぶつ危険人物だるを - SPY×FAMILY | アル"
+        },
+        {
+          "url": "https://alu.jp/series/SPY%C3%97FAMILY/crop/tT7ECHKzR0Rxq7xSLczu",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/3kuB6AFCIEdZLKZdf6bMlO7osAg1/c_1566484590018?format=jpg&quality=80&width=600",
+          "title": "君の使命は 彼に近づいて その不穏な動きを探ること そのためにまずー 結婚して子供をこさえろ ズバブーッ びたびたびた - SPY×FAMILY | アル"
+        }
+      ]
+    },
+    "openbd": [],
+    "isbn": "9784088820118",
+    "ndlCover": ""
+  },
+  "attack-on-titan": {
+    "alu": {
+      "seriesUrl": "https://alu.jp/series/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA",
+      "seriesName": "進撃の巨人",
+      "coverImage": "https://images-na.ssl-images-amazon.com/images/P/B009KYC6S6.09.LZZZZZZZ",
+      "crops": [
+        {
+          "url": "https://alu.jp/series/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA/crop/Pgz3qk24AFq9xc8hYXOa",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/sULimwTqIpgMLIpNKfTv8eIxCO63/c_1601474458554?format=jpg&quality=80&width=600",
+          "title": "その日 人類は思い出した\nヤツらに支配されていた恐怖を…\n鳥籠の中に囚われていた屈辱を…… - 進撃の巨人 | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA/crop/Jsdk8zUGkl1w06JoGuba",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/sULimwTqIpgMLIpNKfTv8eIxCO63/c_1601475095387?format=jpg&quality=80&width=600",
+          "title": "調査兵団に入って…\nとにかく巨人をぶっ殺したいです - 進撃の巨人 | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA/crop/KbDjB5dUUYQzeW4mP4ca",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/sULimwTqIpgMLIpNKfTv8eIxCO63/c_1601474563993?format=jpg&quality=80&width=600",
+          "title": "5年振りだな… - 進撃の巨人 | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA/crop/FVvS7SuebzPvHWDS8iU6",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/sULimwTqIpgMLIpNKfTv8eIxCO63/c_1601474702599?format=jpg&quality=80&width=600",
+          "title": "私は とうに人類復興の為なら心臓を捧げると誓った兵士‼︎\nその信念に従った末に命が果てるなら本望‼︎ - 進撃の巨人 | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA/crop/s3Re7HGVEHySdtTLztLt",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/sULimwTqIpgMLIpNKfTv8eIxCO63/c_1601475273752?format=jpg&quality=80&width=600",
+          "title": "君達は 死ねと言われたら死ねるのか？ - 進撃の巨人 | アル"
+        },
+        {
+          "url": "https://alu.jp/series/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA/crop/txlrqlGLr1QFo7ICq6zH",
+          "imageUrl": "https://alu-web-herokuapp-com.global.ssl.fastly.net/cropped_images/sULimwTqIpgMLIpNKfTv8eIxCO63/c_1601474668286?format=jpg&quality=80&width=600",
+          "title": "#ミカサ - 進撃の巨人 | アル"
+        }
+      ]
+    },
+    "openbd": [],
+    "isbn": "9784063842760",
+    "ndlCover": ""
+  },
+  "rezero": {
+    "alu": {
+      "seriesUrl": null,
+      "seriesName": null,
+      "coverImage": "",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784040662084",
+    "ndlCover": ""
+  },
+  "mushoku-tensei": {
+    "alu": {
+      "seriesUrl": null,
+      "seriesName": null,
+      "coverImage": "",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784040662206",
+    "ndlCover": ""
+  },
+  "one-piece": {
+    "alu": {
+      "seriesUrl": null,
+      "seriesName": null,
+      "coverImage": "",
+      "crops": []
+    },
+    "openbd": [],
+    "isbn": "9784088725093",
+    "ndlCover": ""
+  }
+}
