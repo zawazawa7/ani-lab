@@ -26,9 +26,10 @@ export const SITE = {
   contactFormUrl: 'https://docs.google.com/forms/d/e/YOUR_GOOGLE_FORM_ID/viewform',
   postsPerPage: 12,
   author: {
-    name: '管理人（ペンネームに変更してください）',
+    name: 'ざわざわ',
+    initial: 'ざ',
     role: 'アニメ・マンガ考察ブロガー',
-    bio: '人気アニメ・マンガの伏線回収・キャラ心理・IF考察・強さ議論を原作描写やWiki設定をもとに深掘りする個人ブロガーです。作品ごとの見どころとお得な視聴・購読方法も分かりやすくまとめています。',
+    bio: '人気アニメ・マンガの伏線回収・キャラ心理・IF考察・強さ議論を愛するブログ管理人「ざわざわ」です。原作コミックスや小説の細かな描写を丁寧に拾い上げながら、作品の魅力とお得な視聴・購読ガイドをわかりやすく発信しています。',
     xUrl: '',
   },
   policyDates: {

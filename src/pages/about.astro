@@ -7,7 +7,7 @@ const categories = Object.values(CATEGORIES);
 
 <BaseLayout
   title="運営者プロフィール"
-  description={`${SITE.title}の運営者プロフィールと、このブログのコンセプト・取り扱うアニメ・マンガ作品について紹介しています。`}
+  description={`${SITE.title}の管理人「${SITE.author.name}」のプロフィールと、このブログのコンセプト・取り扱うアニメ・マンガ作品について紹介しています。`}
 >
   <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <nav class="mb-6 text-xs text-slate-500" aria-label="パンくずリスト">
@@ -25,7 +25,7 @@ const categories = Object.values(CATEGORIES);
           class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 text-3xl font-extrabold text-white shadow-sm"
           aria-hidden="true"
         >
-          管
+          {SITE.author.initial}
         </div>
         <div>
           <span class="inline-block rounded-full bg-indigo-50 px-3 py-0.5 text-xs font-bold text-indigo-700">
@@ -52,19 +52,36 @@ const categories = Object.values(CATEGORIES);
         </div>
       </div>
 
-      <!-- 本文テンプレート（書き換えて使えます） -->
+      <!-- 本文 -->
       <div class="article-prose prose prose-slate mt-8 max-w-none">
-        <h2>このブログについて</h2>
+        <h2>管理人「{SITE.author.name}」について</h2>
         <p>
-          「<strong>{SITE.title}</strong>」は、人気アニメ・マンガ作品の伏線考察やキャラクターの謎、強さ比較、さらに「お得に全話視聴できる動画配信サービスはどこ？」「アニメの続きは原作の何巻から？」といった疑問を分かりやすく解決するためのアニメ・マンガ専門ブログです。
+          はじめまして！「<strong>{SITE.title}</strong>」を運営している <strong>{SITE.author.name}</strong> です。
         </p>
         <p>
-          原作コミックス・小説・アニメ本編の描写をもとに、ネタバレへの配慮と根拠の分かりやすさを大切にしながら記事を執筆しています。
+          昔からアニメやマンガを読み返すのが大好きで、「あのシーンの伏線はどう回収されたのか？」「もしあのキャラが生きていたらどうなっていたか？」「作中最強は結局誰なのか？」といった疑問をとことん掘り下げるうちに、同じ作品好きの方と考察を共有できる場所を作りたくなり、このブログを立ち上げました。
         </p>
+        <ul>
+          <li><strong>ハンドルネーム：</strong>{SITE.author.name}</li>
+          <li><strong>好きなジャンル：</strong>王道バトル・ダークファンタジー・異世界転生・緻密な伏線回収系ミステリー・後宮もの</li>
+          <li><strong>特に追いかけている作品：</strong>ワンピース、進撃の巨人、無職転生、Re:ゼロから始める異世界生活、呪術廻戦、葬送のフリーレン、鬼滅の刃、HUNTER×HUNTER、SPY×FAMILY、チェンソーマン、ダンダダン、薬屋のひとりごと、SAKAMOTO DAYS など</li>
+          <li><strong>よく利用する配信・電子書籍サービス：</strong>DMM TV / U-NEXT / Amazonプライム・ビデオ / 各種電子書籍ストア</li>
+          <li><strong>モットー：</strong>「原作の根拠を丁寧に拾い上げ、初見の方にもわかりやすく、メリットも注意点も正直に伝えること」</li>
+        </ul>
 
-        <h2>現在取り扱っている主な作品</h2>
+        <h2>このブログのコンセプトと編集方針</h2>
         <p>
-          以下の作品を中心に考察・解説記事を公開しています。話題の新作アニメや名作マンガも随時追加していく予定です。
+          「<strong>{SITE.title}</strong>」では、人気アニメ・マンガ作品の考察やキャラクター解説に加えて、「どの動画配信サービスで観るのが一番お得か」「アニメの続きは原作の何巻から読めばいいか」といった実用的なガイドもあわせて紹介しています。
+        </p>
+        <ul>
+          <li><strong>ネタバレ配慮の徹底：</strong>最新話や物語の核心に触れる記事には冒頭でネタバレ注意を明記しています。</li>
+          <li><strong>著作権・法令の遵守：</strong>公式許諾済みの引用サービス（アル等）や出典明記を徹底し、景品表示法に基づくPR表記も記事冒頭にわかりやすく掲示しています。</li>
+          <li><strong>情報のアップデート：</strong>原作の最新展開やアニメ新シーズンの放送に合わせて、考察内容や配信情報を随時見直しています。</li>
+        </ul>
+
+        <h2>現在取り扱っている作品一覧（全{categories.length}作品）</h2>
+        <p>
+          以下の作品を中心に、作品別の考察・解説記事を公開しています。気になる作品からぜひチェックしてみてください。
         </p>
         <div class="not-prose mt-4 grid gap-4 sm:grid-cols-2">
           {categories.map((cat) => (
@@ -79,20 +96,9 @@ const categories = Object.values(CATEGORIES);
           ))}
         </div>
 
-        <h2>管理人のプロフィール（テンプレート）</h2>
-        <p class="text-xs text-slate-500">
-          ※ここは <code>src/pages/about.astro</code> を編集して、ご自身の推し作品や経歴に自由に書き換えてください。
-        </p>
-        <ul>
-          <li><strong>好きなジャンル：</strong>王道バトル・ダークファンタジー・異世界転生・伏線回収系ミステリー</li>
-          <li><strong>特に追いかけている作品：</strong>ワンピース、進撃の巨人、無職転生、Re:ゼロから始める異世界生活</li>
-          <li><strong>よく使う配信・電子書籍サービス：</strong>DMM TV / U-NEXT / Amazonプライム・ビデオ / 電子書籍ストア各種</li>
-          <li><strong>ブログ運営方針：</strong>原作の描写を丁寧に拾い上げ、初めて読む方にも分かりやすく、メリット・注意点も正直に伝えること</li>
-        </ul>
-
         <h2>お問い合わせ・ご連絡</h2>
         <p>
-          記事内容のご質問や考察のご意見、誤記のご指摘、お仕事のご相談などは、<a href="/contact/">お問い合わせページ</a>よりお気軽にご連絡ください。
+          記事内容に関するご質問や考察のご意見、誤記・リンク切れのご指摘、お仕事のご相談などは、<a href="/contact/">お問い合わせページ</a>よりお気軽にご連絡ください。
         </p>
       </div>
     </article>
